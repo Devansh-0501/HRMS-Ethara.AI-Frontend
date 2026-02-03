@@ -1,0 +1,32 @@
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+
+}
+
+.attendance-table th,
+.attendance-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.attendance-table th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.attendance-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Mobile scroll */
+@media (max-width: 768px) {
+  .attendance-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
