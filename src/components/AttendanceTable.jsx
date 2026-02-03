@@ -6,26 +6,34 @@ const AttendanceTable = ({ records, selectedId }) => {
   }
 
   if (records.length === 0) {
-    return <p className="empty">No attendance records found</p>;
+    return <p className="empty">No attendance records for selected range</p>;
   }
 
   return (
-    <table className="attendance-table">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        {records.map((r) => (
-          <tr key={r._id}>
-            <td>{r.date}</td>
-            <td>{r.status}</td>
+    <>
+      <h3>Attendance Records</h3>
+      <table className="attendance-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Status</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+       <tbody>
+  {records.map((r) => (
+    <tr key={r._id}>
+      <td>{r.date}</td>
+
+      {/* 🔥 CHANGE IS HERE */}
+      <td className={r.status === "Present" ? "present" : "absent"}>
+        {r.status}
+      </td>
+    </tr>
+  ))}
+</tbody>
+
+      </table>
+    </>
   );
 };
 
